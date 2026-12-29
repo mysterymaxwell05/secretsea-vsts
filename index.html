@@ -7,7 +7,7 @@
 <style>
 body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 
-:root{color-scheme:light;--wine:#5a1119;--deep:#33080f;--cream:#ecd9b6;--sea:#2b6c80;--amber:#f2a31b;--gun:#33363a}
+:root{color-scheme:light;--wine:#5a1119;--deep:#33080f;--cream:#ecd9b6;--sea:#2b6c80;--gun:#33363a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px;scroll-behavior:smooth}
 body{background:var(--cream);color:var(--deep);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
@@ -58,7 +58,8 @@ h1{font-size:clamp(32px,4.6vw,52px)}
 .hear u{grid-column:1/-1;height:4px;margin-top:8px;background:linear-gradient(var(--c),var(--c)) 0/var(--p,0%) 100% no-repeat,color-mix(in srgb,var(--c) 22%,transparent)}
 .note{font-size:15px;margin-top:22px}
 
-#ss30{--c:#1d1e20;--on:#f2a31b;background:var(--amber);color:#1d1407}
+#ss30{--c:#0c1a4d;--on:#d8ebf7;background:#a3cbe3;color:#0a1438;transition:background .3s,color .3s}
+#ss30.green{--c:#0b3b2b;--on:#dcf1dd;background:#a5d0ac;color:#06261b}
 .head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 44px;align-items:end;margin-bottom:24px}
 .head .cut{font-size:clamp(70px,12vw,140px);line-height:.95}
 .head p{max-width:56ch;font-size:19px}
@@ -70,7 +71,7 @@ h1{font-size:clamp(32px,4.6vw,52px)}
 ol{margin:0;padding:0;list-style:none;counter-reset:n}
 ol li{counter-increment:n;padding:16px 0 16px 58px;position:relative;border-top:2px solid #7c232d}
 ol li:first-child{border:0;padding-top:0}
-ol li::before{content:counter(n);position:absolute;left:0;font:400 38px/1 "Russo One",Impact,sans-serif;color:var(--amber)}
+ol li::before{content:counter(n);position:absolute;left:0;font:400 38px/1 "Russo One",Impact,sans-serif;color:#f6e8cb}
 ol b{display:block;font-size:19px}
 .need{margin-top:20px;display:grid;gap:12px}
 footer{margin-top:56px;font-size:15px}
@@ -138,7 +139,7 @@ const $=s=>document.querySelector(s),PK={"ss01":[[5,100,99,99,99,99,99,98,98,97,
 const press=(b,i)=>[...b.children].forEach((x,j)=>x.setAttribute('aria-pressed',j===i));
 const theme=(box,img,names,f,o0=$(img).src)=>[...$(box).children].forEach((b,i)=>b.onclick=()=>{press($(box),i);$(img).src=i?D[names[i]]:o0;f?.(i)});
 theme('#theme','#i1',['ss01-burgundy','ss01-cream'],i=>{$('#ss01').classList.toggle('creamy',!!i);all.forEach(c=>c.draw())});
-theme('#theme2','#i2',['ss30-navy','ss30-green']);
+theme('#theme2','#i2',['ss30-navy','ss30-green'],i=>{$('#ss30').classList.toggle('green',!!i);all.forEach(c=>c.draw())});
 let ac=null;const all=[];
 const quiet=c=>{all.forEach(o=>o!==c&&o.stop());if(c!==au)au.pause()};
 
